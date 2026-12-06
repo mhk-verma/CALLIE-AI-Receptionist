@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'corsheaders',
     'django_filters',
+    'anymail',
     
     # Local apps
     'apps.accounts',
@@ -45,6 +46,7 @@ INSTALLED_APPS = [
     'apps.notifications',
     'apps.analytics',
     'apps.integrations',
+    'apps.subscriptions',
     'apps.dashboard',
     'apps.demo',
 ]
@@ -77,6 +79,8 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'config.context_processors.business_context',
+                'config.context_processors.subscription_context',
             ],
         },
     },
@@ -201,6 +205,18 @@ EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'True').lower() == 'true'
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
 DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'noreply@aireceptionist.com')
+
+# Anymail Configuration (SendGrid integration)
+ANYMAIL = {
+    'MAILGUN_API_KEY': os.getenv('MAILGUN_API_KEY', ''),
+    'MAILGUN_SENDER_DOMAIN': os.getenv('MAILGUN_SENDER_DOMAIN', ''),
+    'SENDGRID_API_KEY': os.getenv('SENDGRID_API_KEY', ''),
+    'SENDGRID_SENDER': os.getenv('SENDGRID_SENDER', DEFAULT_FROM_EMAIL),
+}
+# Use SendGrid if API key is provided, otherwise use SMTP
+if os.getenv('SENDGRID_API_KEY'):
+    EMAIL_BACKEND = 'anymail.backends.sendgrid.EmailBackend'
+    DEFAULT_FROM_EMAIL = os.getenv('SENDGRID_SENDER', DEFAULT_FROM_EMAIL)
 
 # AI Configuration
 AI_PROVIDER = os.getenv('AI_PROVIDER', 'demo')

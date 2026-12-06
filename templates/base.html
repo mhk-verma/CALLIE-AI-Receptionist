@@ -520,10 +520,16 @@
             
             <div class="nav-section">
                 <div class="nav-section-title">System</div>
+                <a href="{% url 'subscriptions:detail' %}" class="nav-item">
+                    <i data-lucide="credit-card"></i>
+                    Subscription
+                </a>
+                {% if business %}
                 <a href="{% url 'businesses:detail' business.id %}" class="nav-item">
                     <i data-lucide="settings"></i>
                     Settings
                 </a>
+                {% endif %}
             </div>
         </nav>
         

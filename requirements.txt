@@ -1,5 +1,5 @@
 # Core Django
-Django>=4.2,<5.0
+Django>=5.0,<5.1
 djangorestframework>=3.14.0
 django-cors-headers>=4.0.0
 django-filter>=23.0
@@ -11,12 +11,21 @@ python-dotenv>=1.0.0
 dj-database-url>=2.0.0
 psycopg2-binary>=2.9.0
 
+# Security & Rate Limiting
+django-ratelimit>=4.0.0
+
 # AI/LLM (optional - for production)
 openai>=1.0.0
 # anthropic>=0.18.0
 
 # Voice (optional - for production)
 twilio>=8.10.0
+
+# Payment (Razorpay)
+razorpay>=2.0.0
+
+# Email
+django-anymail>=15.2.0
 
 # Testing (optional)
 # pytest>=7.4.0

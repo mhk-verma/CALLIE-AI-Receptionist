@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Subscription Details - CALLIE AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="mb-4">Subscription Details</h1>
+            
+            {% if subscription %}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Current Plan</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Plan:</strong> {{ subscription.get_plan_display }}</p>
+                                <p><strong>Price:</strong> ₹{{ subscription.price }} / month</p>
+                                <p><strong>Status:</strong> 
+                                    <span class="badge {% if subscription.status == 'active' %}bg-success{% elif subscription.status == 'expired' %}bg-danger{% else %}bg-warning{% endif %}">
+                                        {{ subscription.get_status_display }}
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Started:</strong> {{ subscription.current_period_start|date:"M d, Y" }}</p>
+                                <p><strong>Next Billing:</strong> {{ subscription.current_period_end|date:"M d, Y" }}</p>
+                            </div>
+                        </div>
+                        
+                        {% if subscription.status == 'expired' %}
+                            <div class="alert alert-warning mt-3">
+                                Your subscription has expired. <a href="{% url 'subscriptions:pricing' %}">Renew now</a> to continue using CALLIE AI.
+                            </div>
+                        {% elif subscription.status == 'active' %}
+                            <div class="alert alert-success mt-3">
+                                Your subscription is active. Enjoy using CALLIE AI!
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                {% if usage %}
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">Usage This Month</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="progress mb-3" style="height: 25px;">
+                                <div class="progress-bar" role="progressbar" 
+                                     style="width: {% widthratio usage.units_used usage.units_allowed 100 %}%"
+                                     aria-valuenow="{{ usage.units_used }}" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="{{ usage.units_allowed }}">
+                                    {{ usage.units_used }} / {{ usage.units_allowed }}
+                                </div>
+                            </div>
+                            <p class="mb-0">
+                                <strong>{{ usage.units_used }}</strong> of <strong>{{ usage.units_allowed }}</strong> units used this month
+                            </p>
+                        </div>
+                    </div>
+                {% endif %}
+                
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Recent Payments</h5>
+                        <a href="{% url 'subscriptions:payment_history' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                    </div>
+                    <div class="card-body">
+                        {% if payments %}
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for payment in payments %}
+                                            <tr>
+                                                <td>{{ payment.created_at|date:"M d, Y" }}</td>
+                                                <td>₹{{ payment.amount }}</td>
+                                                <td>
+                                                    <span class="badge {% if payment.status == 'success' %}bg-success{% elif payment.status == 'failed' %}bg-danger{% else %}bg-warning{% endif %}">
+                                                        {{ payment.get_status_display }}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <p class="text-muted mb-0">No payments yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    {% if subscription.status == 'active' %}
+                        <a href="{% url 'dashboard:home' %}" class="btn btn-primary">Go to Dashboard</a>
+                    {% else %}
+                        <a href="{% url 'subscriptions:pricing' %}" class="btn btn-primary">Renew Subscription</a>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    You don't have an active subscription. <a href="{% url 'subscriptions:pricing' %}">Choose a plan</a> to get started.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -28,3 +28,11 @@ class CallDetailView(DetailView):
     model = Call
     template_name = 'calls/detail.html'
     context_object_name = 'call'
+    
+    def get_queryset(self):
+        from apps.businesses.models import Business
+        try:
+            business = Business.objects.get(owner=self.request.user)
+            return Call.objects.filter(business=business)
+        except Business.DoesNotExist:
+            return Call.objects.none()

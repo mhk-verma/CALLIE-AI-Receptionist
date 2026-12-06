@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - CALLIE AI Receptionist</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Design System -->
+    <link rel="stylesheet" href="/static/css/design-system.css">
+    
+    <style>
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .pricing-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #6366F1 0%, #22D3EE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pricing-header p {
+            font-size: 18px;
+            color: #94A3B8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: #172033;
+            border: 1px solid #263449;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card:hover {
+            border-color: #6366F1;
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
+        }
+        
+        .pricing-card.featured {
+            border: 2px solid #6366F1;
+            position: relative;
+        }
+        
+        .pricing-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #6366F1, #22D3EE);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .plan-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #F8FAFC;
+        }
+        
+        .plan-price {
+            font-size: 48px;
+            font-weight: 700;
+            color: #22D3EE;
+            margin-bottom: 8px;
+        }
+        
+        .plan-price span {
+            font-size: 16px;
+            color: #94A3B8;
+            font-weight: 400;
+        }
+        
+        .plan-description {
+            color: #94A3B8;
+            margin-bottom: 32px;
+        }
+        
+        .plan-features {
+            text-align: left;
+            margin-bottom: 32px;
+        }
+        
+        .plan-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #263449;
+            color: #F8FAFC;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .plan-features li i {
+            color: #10B981;
+            flex-shrink: 0;
+        }
+        
+        .btn-upgrade {
+            width: 100%;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #6366F1, #22D3EE);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-upgrade:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+        
+        .btn-upgrade:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-upgrade.secondary {
+            background: transparent;
+            border: 2px solid #6366F1;
+            color: #6366F1;
+        }
+        
+        .btn-upgrade.secondary:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .pricing-header h1 {
+                font-size: 32px;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <div class="nav-logo-icon">
+                        <div class="ai-orb"></div>
+                    </div>
+                    <span class="nav-logo-text">CALLIE</span>
+                </div>
+                <div class="nav-links">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/#features" class="nav-link">Features</a>
+                    <a href="/demo/" class="nav-link">Demo</a>
+                    <a href="/accounts/login/" class="nav-link">Login</a>
+                    <a href="/accounts/signup/" class="btn btn-primary">Get Started</a>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Pricing Section -->
+        <div class="pricing-container">
+            <div class="pricing-header">
+                <h1>Simple, Transparent Pricing</h1>
+                <p>Choose the plan that works for your business. No hidden fees, cancel anytime.</p>
+            </div>
+            
+            <div class="pricing-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px;">
+                <!-- Basic Plan -->
+                <div class="pricing-card">
+                    <div class="plan-name">Basic</div>
+                    <div class="plan-price">₹50<span>/month</span></div>
+                    <div class="plan-description">Perfect for small businesses getting started with AI receptionist</div>
+                    
+                    <ul class="plan-features">
+                        <li><i data-lucide="check"></i> AI Receptionist 24/7</li>
+                        <li><i data-lucide="check"></i> 100 calls/month</li>
+                        <li><i data-lucide="check"></i> 500 messages/month</li>
+                        <li><i data-lucide="check"></i> 1000 AI requests/month</li>
+                        <li><i data-lucide="check"></i> Business knowledge base</li>
+                        <li><i data-lucide="check"></i> Call & message history</li>
+                        <li><i data-lucide="check"></i> Email support</li>
+                    </ul>
+                    
+                    <button class="btn-upgrade" id="basicPlanBtn" onclick="initiatePayment('basic')">Get Started</button>
+                </div>
+                
+                <!-- Pro Plan (placeholder for future) -->
+                <div class="pricing-card featured">
+                    <div class="plan-name">Pro</div>
+                    <div class="plan-price">₹149<span>/month</span></div>
+                    <div class="plan-description">For growing businesses with higher call volumes</div>
+                    
+                    <ul class="plan-features">
+                        <li><i data-lucide="check"></i> Everything in Basic</li>
+                        <li><i data-lucide="check"></i> 500 calls/month</li>
+                        <li><i data-lucide="check"></i> 2000 messages/month</li>
+                        <li><i data-lucide="check"></i> 5000 AI requests/month</li>
+                        <li><i data-lucide="check"></i> Priority support</li>
+                        <li><i data-lucide="check"></i> Advanced analytics</li>
+                        <li><i data-lucide="check"></i> Custom AI training</li>
+                    </ul>
+                    
+                    <button class="btn-upgrade secondary" disabled>Coming Soon</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Modal -->
+        <div id="paymentModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Complete Your Subscription</h2>
+                    <button class="modal-close" onclick="closePaymentModal()">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="payment-summary">
+                        <div class="summary-item">
+                            <span>Plan:</span>
+                            <span id="modalPlanName">Basic</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Price:</span>
+                            <span id="modalPrice">₹50/month</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Billing:</span>
+                            <span>Monthly</span>
+                        </div>
+                    </div>
+                    
+                    <div id="paymentError" class="alert alert-error" style="display: none;"></div>
+                    <div id="paymentSuccess" class="alert alert-success" style="display: none;"></div>
+                    
+                    <button id="rzp-button1" class="btn btn-primary btn-full">Pay ₹50</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        let orderData = null;
+        
+        // Check subscription status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/subscriptions/api/status/')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.has_subscription) {
+                        const btn = document.getElementById('basicPlanBtn');
+                        if (data.status === 'active') {
+                            btn.textContent = 'Active Plan';
+                            btn.disabled = true;
+                        } else if (data.status === 'expired') {
+                            btn.textContent = 'Renew for ₹50';
+                        }
+                    }
+                })
+                .catch(error => console.log('Could not check subscription status'));
+        });
+        
+        function initiatePayment(plan) {
+            // Check if user is authenticated
+            const isAuthenticated = document.body.classList.contains('authenticated');
+            
+            if (!isAuthenticated) {
+                // Redirect to login
+                window.location.href = '/accounts/login/?next=/subscriptions/';
+                return;
+            }
+            
+            const modal = document.getElementById('paymentModal');
+            const planName = document.getElementById('modalPlanName');
+            const price = document.getElementById('modalPrice');
+            
+            if (plan === 'basic') {
+                planName.textContent = 'Basic';
+                price.textContent = '₹50/month';
+            }
+            
+            modal.style.display = 'block';
+            
+            // Create payment order
+            fetch('/subscriptions/api/create-order/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({ plan: plan })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showError(data.error);
+                    return;
+                }
+                
+                orderData = data;
+                
+                // Update button text for renewal
+                const buttonText = data.is_renewal ? 'Renew for ₹50' : 'Pay ₹50';
+                document.getElementById('rzp-button1').textContent = buttonText;
+                
+                // Configure Razorpay
+                const options = {
+                    'key': data.key_id,
+                    'amount': data.amount,
+                    'currency': data.currency,
+                    'name': 'CALLIE AI Receptionist',
+                    'description': data.is_renewal ? 'Renew monthly subscription' : 'Monthly subscription',
+                    'order_id': data.order_id,
+                    'handler': function (response) {
+                        // Payment successful
+                        // Webhook will handle subscription activation
+                        closePaymentModal();
+                        showSuccess('Payment successful! Your subscription is being activated.');
+                        
+                        // Redirect to dashboard after 3 seconds
+                        setTimeout(() => {
+                            window.location.href = '/dashboard/';
+                        }, 3000);
+                    },
+                    'prefill': {
+                        'name': data.user_name,
+                        'email': data.user_email,
+                        'contact': data.user_contact
+                    },
+                    'theme': {
+                        'color': '#6366F1'
+                    },
+                    'modal': {
+                        'ondismiss': function() {
+                            console.log('Checkout form closed');
+                        }
+                    }
+                };
+                
+                const rzp = new Razorpay(options);
+                rzp.open();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showError('Failed to create payment order. Please try again.');
+            });
+        }
+        
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+            document.getElementById('paymentError').style.display = 'none';
+            document.getElementById('paymentSuccess').style.display = 'none';
+        }
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('paymentError');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+        
+        function showSuccess(message) {
+            const successDiv = document.getElementById('paymentSuccess');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+        }
+        
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>

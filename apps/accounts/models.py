@@ -11,7 +11,7 @@ class UserManager(BaseUserManager):
         """Create and save a regular user with the given email and password."""
         if not email:
             raise ValueError(_('The Email field must be set'))
-        email = self.normalize_email(email)
+        email = self.normalize_email(email).lower()  # Force lowercase
         user = self.model(email=email, **extra_fields)
         user.set_password(password)
         user.save(using=self._db)
@@ -56,7 +56,7 @@ class User(AbstractUser):
     updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Updated At'))
 
     USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = []
+    REQUIRED_FIELDS = ['first_name', 'last_name']
 
     objects = UserManager()
 

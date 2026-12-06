@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy - CALLIE AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="mb-4">Privacy Policy</h1>
+            
+            <p class="text-muted">Last updated: {{ "now"|date:"F d, Y" }}</p>
+            
+            <h4 class="mt-4">1. Information We Collect</h4>
+            <p>We collect information you provide directly, including:</p>
+            <ul>
+                <li>Account information (name, email, password)</li>
+                <li>Business information (name, phone, address, website)</li>
+                <li>Payment information (processed securely through Razorpay)</li>
+                <li>Usage data (calls, messages, conversations)</li>
+            </ul>
+            
+            <h4 class="mt-4">2. How We Use Your Information</h4>
+            <p>We use your information to:</p>
+            <ul>
+                <li>Provide and maintain our AI receptionist service</li>
+                <li>Process payments and subscriptions</li>
+                <li>Send transactional emails (verification, receipts)</li>
+                <li>Improve our services</li>
+                <li>Communicate with you about your account</li>
+            </ul>
+            
+            <h4 class="mt-4">3. Data Security</h4>
+            <p>We implement security measures including:</p>
+            <ul>
+                <li>HTTPS encryption for all data in transit</li>
+                <li>Secure password hashing</li>
+                <li>Environment-based secret management</li>
+                <li>Database access controls</li>
+                <li>Regular security updates</li>
+            </ul>
+            
+            <h4 class="mt-4">4. Data Retention</h4>
+            <p>We retain your data for as long as your account is active. When you delete your account, we will delete your personal data within 30 days, except where required by law.</p>
+            
+            <h4 class="mt-4">5. Third-Party Services</h4>
+            <p>We use the following third-party services:</p>
+            <ul>
+                <li><strong>Razorpay:</strong> Payment processing</li>
+                <li><strong>SendGrid:</strong> Email delivery (if configured)</li>
+                <li><strong>Render:</strong> Hosting infrastructure</li>
+            </ul>
+            
+            <h4 class="mt-4">6. Your Rights</h4>
+            <p>You have the right to:</p>
+            <ul>
+                <li>Access your personal data</li>
+                <li>Correct inaccurate data</li>
+                <li>Delete your account and data</li>
+                <li>Opt out of marketing communications</li>
+                <li>Export your data</li>
+            </ul>
+            
+            <h4 class="mt-4">7. Children's Privacy</h4>
+            <p>Our service is not intended for children under 13. We do not knowingly collect information from children under 13.</p>
+            
+            <h4 class="mt-4">8. International Data Transfers</h4>
+            <p>Your data may be transferred to and processed in countries other than your own. We ensure appropriate safeguards are in place.</p>
+            
+            <h4 class="mt-4">9. Changes to This Policy</h4>
+            <p>We may update this privacy policy from time to time. We will notify you of any changes by posting the new policy on this page.</p>
+            
+            <h4 class="mt-4">10. Contact Us</h4>
+            <p>If you have questions about this privacy policy, please contact us at:</p>
+            <p>Email: support@callie.ai</p>
+            
+            <div class="mt-4">
+                <a href="{% url 'dashboard:home' %}" class="btn btn-primary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+        </div>
+    </div>
+</div>
+{% endblock %}

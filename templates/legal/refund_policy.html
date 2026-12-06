@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Refund & Cancellation Policy - CALLIE AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="mb-4">Refund & Cancellation Policy</h1>
+            
+            <p class="text-muted">Last updated: {{ "now"|date:"F d, Y" }}</p>
+            
+            <h4 class="mt-4">1. Cancellation Policy</h4>
+            <p>You may cancel your CALLIE AI subscription at any time through your account dashboard or by contacting support.</p>
+            
+            <h4 class="mt-4">2. Cancellation Effect</h4>
+            <p>When you cancel your subscription:</p>
+            <ul>
+                <li>Your subscription will remain active until the end of the current billing period</li>
+                <li>You will continue to have access to all features until the period ends</li>
+                <li>No further charges will be made after cancellation</li>
+                <li>Your data will be retained for 30 days after cancellation</li>
+            </ul>
+            
+            <h4 class="mt-4">3. Refund Policy</h4>
+            <p>Due to the nature of our service, we generally do not offer refunds. However, refunds may be considered in the following circumstances:</p>
+            
+            <h5 class="mt-3">Eligible for Refund:</h5>
+            <ul>
+                <li>Service was completely unavailable for an entire billing period (verified downtime)</li>
+                <li>Technical issues that prevented all use of the service (with documentation)</li>
+                <li>Billing errors or duplicate charges</li>
+            </ul>
+            
+            <h5 class="mt-3">Not Eligible for Refund:</h5>
+            <ul>
+                <li>Partial month usage</li>
+                <li>Change of mind after using the service</li>
+                <li>Failure to understand how the service works</li>
+                <li>Issues caused by user's phone provider or equipment</li>
+                <li>Temporary service interruptions under 24 hours</li>
+            </ul>
+            
+            <h4 class="mt-4">4. Refund Request Process</h4>
+            <p>To request a refund:</p>
+            <ol>
+                <li>Contact support at support@callie.ai within 7 days of the issue</li>
+                <li>Provide your account details and describe the issue</li>
+                <li>Include any relevant documentation or screenshots</li>
+                <li>Our team will review your request within 5 business days</li>
+            </ol>
+            
+            <h4 class="mt-4">5. Refund Processing</h4>
+            <p>If your refund is approved:</p>
+            <ul>
+                <li>Refunds will be processed to the original payment method</li>
+                <li>Processing time depends on your payment provider (typically 5-10 business days)</li>
+                <li>You will receive an email confirmation when the refund is processed</li>
+            </ul>
+            
+            <h4 class="mt-4">6. Free Trial</h4>
+            <p>If we offer a free trial period:</p>
+            <ul>
+                <li>You will not be charged during the trial</li>
+                <li>You must cancel before the trial ends to avoid charges</li>
+                <li>No refunds for charges incurred after trial expiration</li>
+            </ul>
+            
+            <h4 class="mt-4">7. Service Modifications</h4>
+            <p>If we make significant changes to the service that materially reduce its value:</p>
+            <ul>
+                <li>You may cancel and receive a prorated refund for the current month</li>
+                <li>We will provide at least 30 days notice of such changes</li>
+            </ul>
+            
+            <h4 class="mt-4">8. Force Majeure</h4>
+            <p>We are not responsible for service interruptions or refund requests caused by events beyond our control, including:</p>
+            <ul>
+                <li>Natural disasters</li>
+                <li>Government actions</li>
+                <li>Third-party service failures (phone providers, payment processors)</li>
+                <li>Internet infrastructure issues</li>
+            </ul>
+            
+            <h4 class="mt-4">9. Dispute Resolution</h4>
+            <p>If you disagree with a refund decision:</p>
+            <ul>
+                <li>Contact support to escalate the review</li>
+                <li>Provide additional documentation if available</li>
+                <li>Final decisions are made at our discretion</li>
+            </ul>
+            
+            <h4 class="mt-4">10. Questions</h4>
+            <p>For questions about this policy or to request a refund, contact us at:</p>
+            <p>Email: support@callie.ai</p>
+            
+            <div class="mt-4">
+                <a href="{% url 'dashboard:home' %}" class="btn btn-primary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+        </div>
+    </div>
+</div>
+{% endblock %}

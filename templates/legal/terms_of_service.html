@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Terms of Service - CALLIE AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="mb-4">Terms of Service</h1>
+            
+            <p class="text-muted">Last updated: {{ "now"|date:"F d, Y" }}</p>
+            
+            <h4 class="mt-4">1. Acceptance of Terms</h4>
+            <p>By accessing or using CALLIE AI, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our service.</p>
+            
+            <h4 class="mt-4">2. Service Description</h4>
+            <p>CALLIE AI provides an AI-powered receptionist service that:</p>
+            <ul>
+                <li>Answers incoming calls for your business</li>
+                <li>Handles customer inquiries</li>
+                <li>Captures leads and appointments</li>
+                <li>Escalates urgent requests</li>
+                <li>Provides conversation history and analytics</li>
+            </ul>
+            
+            <h4 class="mt-4">3. Subscription and Payment</h4>
+            <p>CALLIE AI is a paid subscription service:</p>
+            <ul>
+                <li>Price: ₹50 INR per month</li>
+                <li>Payment is processed through Razorpay</li>
+                <li>Subscriptions auto-renew monthly</li>
+                <li>You may cancel at any time</li>
+                <li>No refunds for partial months</li>
+            </ul>
+            
+            <h4 class="mt-4">4. User Responsibilities</h4>
+            <p>As a user, you agree to:</p>
+            <ul>
+                <li>Provide accurate and complete information</li>
+                <li>Maintain the security of your account</li>
+                <li>Use the service for legitimate business purposes</li>
+                <li>Not attempt to circumvent payment or subscription systems</li>
+                <li>Not misuse the service for illegal activities</li>
+                <li>Comply with all applicable laws and regulations</li>
+            </ul>
+            
+            <h4 class="mt-4">5. Account Security</h4>
+            <p>You are responsible for:</p>
+            <ul>
+                <li>Maintaining the confidentiality of your password</li>
+                <li>All activities that occur under your account</li>
+                <li>Notifying us immediately of unauthorized access</li>
+            </ul>
+            
+            <h4 class="mt-4">6. Service Availability</h4>
+            <p>We strive for 99% uptime but do not guarantee:</p>
+            <ul>
+                <li>Uninterrupted service</li>
+                <li>Error-free operation</li>
+                <li>That defects will be corrected</li>
+            </ul>
+            <p>We are not liable for service interruptions caused by third-party services (phone providers, payment processors, etc.).</p>
+            
+            <h4 class="mt-4">7. Content and AI Responses</h4>
+            <p>You understand that:</p>
+            <ul>
+                <li>AI responses are generated automatically</li>
+                <li>We are not responsible for AI errors or misunderstandings</li>
+                <li>You should review AI-generated responses for accuracy</li>
+                <li>You are responsible for business decisions based on AI recommendations</li>
+            </ul>
+            
+            <h4 class="mt-4">8. Prohibited Uses</h4>
+            <p>You may not use CALLIE AI to:</p>
+            <ul>
+                <li>Make fraudulent or deceptive calls</li>
+                <li>Harass or spam individuals</li>
+                <li>Violate any laws or regulations</li>
+                <li>Infringe on intellectual property rights</li>
+                <li>Distribute malware or harmful content</li>
+            </ul>
+            
+            <h4 class="mt-4">9. Intellectual Property</h4>
+            <p>All content, features, and functionality of CALLIE AI are owned by us and protected by international copyright, trademark, and other intellectual property laws.</p>
+            
+            <h4 class="mt-4">10. Termination</h4>
+            <p>We reserve the right to:</p>
+            <ul>
+                <li>Suspend or terminate your account for violation of these terms</li>
+                <li>Discontinue the service with reasonable notice</li>
+                <li>Refuse service to anyone at any time</li>
+            </ul>
+            
+            <h4 class="mt-4">11. Limitation of Liability</h4>
+            <p>To the maximum extent permitted by law, CALLIE AI shall not be liable for:</p>
+            <ul>
+                <li>Any indirect, incidental, special, or consequential damages</li>
+                <li>Loss of profits, data, or business opportunities</li>
+                <li>Damages exceeding the amount you paid in the past 12 months</li>
+            </ul>
+            
+            <h4 class="mt-4">12. Indemnification</h4>
+            <p>You agree to indemnify and hold harmless CALLIE AI from any claims arising from your use of the service or violation of these terms.</p>
+            
+            <h4 class="mt-4">13. Governing Law</h4>
+            <p>These terms are governed by the laws of India. Any disputes shall be resolved in the courts of [Your City], India.</p>
+            
+            <h4 class="mt-4">14. Changes to Terms</h4>
+            <p>We may modify these terms at any time. Continued use of the service after changes constitutes acceptance of the new terms.</p>
+            
+            <h4 class="mt-4">15. Contact</h4>
+            <p>For questions about these terms, contact us at: support@callie.ai</p>
+            
+            <div class="mt-4">
+                <a href="{% url 'dashboard:home' %}" class="btn btn-primary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -47,6 +47,14 @@ class ContactDetailView(DetailView):
     model = Contact
     template_name = 'contacts/detail.html'
     context_object_name = 'contact'
+    
+    def get_queryset(self):
+        from apps.businesses.models import Business
+        try:
+            business = Business.objects.get(owner=self.request.user)
+            return Contact.objects.filter(business=business)
+        except Business.DoesNotExist:
+            return Contact.objects.none()
 
 
 @method_decorator(login_required, name='dispatch')
@@ -56,6 +64,14 @@ class ContactUpdateView(UpdateView):
     form_class = ContactForm
     template_name = 'contacts/edit.html'
     success_url = reverse_lazy('contacts:list')
+    
+    def get_queryset(self):
+        from apps.businesses.models import Business
+        try:
+            business = Business.objects.get(owner=self.request.user)
+            return Contact.objects.filter(business=business)
+        except Business.DoesNotExist:
+            return Contact.objects.none()
 
     def form_valid(self, form):
         messages.success(self.request, 'Contact updated successfully!')
@@ -68,6 +84,14 @@ class ContactDeleteView(DeleteView):
     model = Contact
     template_name = 'contacts/delete.html'
     success_url = reverse_lazy('contacts:list')
+    
+    def get_queryset(self):
+        from apps.businesses.models import Business
+        try:
+            business = Business.objects.get(owner=self.request.user)
+            return Contact.objects.filter(business=business)
+        except Business.DoesNotExist:
+            return Contact.objects.none()
 
     def delete(self, request, *args, **kwargs):
         messages.success(request, 'Contact deleted successfully!')

@@ -10,7 +10,13 @@ urlpatterns = [
     path('business/', include('apps.businesses.urls')),
     path('dashboard/', include('apps.dashboard.urls')),
     path('demo/', include('apps.demo.urls')),
+    path('subscriptions/', include('apps.subscriptions.urls')),
     path('api/webhooks/', include('apps.integrations.webhook_urls')),
+    
+    # Legal pages
+    path('legal/privacy/', TemplateView.as_view(template_name='legal/privacy_policy.html'), name='privacy'),
+    path('legal/terms/', TemplateView.as_view(template_name='legal/terms_of_service.html'), name='terms'),
+    path('legal/refund/', TemplateView.as_view(template_name='legal/refund_policy.html'), name='refund'),
     
     # Landing page
     path('', TemplateView.as_view(template_name='landing/index.html'), name='landing'),

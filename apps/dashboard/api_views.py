@@ -59,7 +59,7 @@ class DashboardAPIView(generics.GenericAPIView):
                 resolution='escalated',
                 created_at__gte=today_start
             ).count(),
-            'customer_satisfaction': 98,  # Placeholder
+            'customer_satisfaction': None,  # Not implemented yet
         }
         
         # Recent activity

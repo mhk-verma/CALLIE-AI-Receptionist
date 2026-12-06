@@ -33,10 +33,11 @@ db.sqlite3-journal
 /media
 /staticfiles
 
-# Environment Variables
+# Environment Variables - CRITICAL
 .env
 .env.local
 .env.*.local
+.env.production
 
 # IDE
 .vscode/
@@ -75,3 +76,6 @@ node_modules/
 # Cache
 .cache/
 *.cache
+
+# Render
+.render/

@@ -28,3 +28,11 @@ class ConversationDetailView(DetailView):
     model = Conversation
     template_name = 'conversations/detail.html'
     context_object_name = 'conversation'
+    
+    def get_queryset(self):
+        from apps.businesses.models import Business
+        try:
+            business = Business.objects.get(owner=self.request.user)
+            return Conversation.objects.filter(business=business)
+        except Business.DoesNotExist:
+            return Conversation.objects.none()
