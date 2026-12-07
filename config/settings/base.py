@@ -97,14 +97,12 @@ if os.getenv('DB_HOST') == 'localhost' and DEBUG:
         }
     }
 else:
-    # Support Render's DATABASE_URL - Default to SQLite for demo
-    import dj_database_url
+    # Force SQLite for demo presentation - ignore DATABASE_URL
     DATABASES = {
-        'default': dj_database_url.config(
-            default='sqlite:///db.sqlite3',
-            conn_max_age=600,
-            conn_health_checks=True
-        )
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
 
 # Password validation
