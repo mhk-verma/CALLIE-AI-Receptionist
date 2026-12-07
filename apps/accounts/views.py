@@ -67,13 +67,13 @@ class LoginView(FormView):
     def form_valid(self, form):
         user = form.get_user()
         
-        # Check if email is verified
-        if not user.email_verified:
-            messages.warning(
-                self.request,
-                'Please verify your email address before logging in. Check your inbox for the verification link.'
-            )
-            return redirect('accounts:login')
+        # For demo presentation - skip email verification
+        # if not user.email_verified:
+        #     messages.warning(
+        #         self.request,
+        #         'Please verify your email address before logging in. Check your inbox for the verification link.'
+        #     )
+        #     return redirect('accounts:login')
         
         login(self.request, user)
         messages.success(self.request, f'Welcome back, {user.get_full_name()}!')

@@ -97,11 +97,11 @@ if os.getenv('DB_HOST') == 'localhost' and DEBUG:
         }
     }
 else:
-    # Support Render's DATABASE_URL
+    # Support Render's DATABASE_URL - Default to SQLite for demo
     import dj_database_url
     DATABASES = {
         'default': dj_database_url.config(
-            default=os.getenv('DATABASE_URL', 'sqlite:///db.sqlite3'),
+            default='sqlite:///db.sqlite3',
             conn_max_age=600,
             conn_health_checks=True
         )
